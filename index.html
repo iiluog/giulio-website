@@ -23,7 +23,8 @@ html,body{height:100%}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:clamp(19px,1.9vw,23px)/1.36 WebCM,"Latin Modern Roman","CMU Serif",Georgia,serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 .ready body{transition:background-color 1.2s,color 1.2s}
-main{min-height:100%;display:flex;flex-direction:column;padding:28px max(20px,2.4vw)}
+main{min-height:100%;display:flex;flex-direction:column;max-width:calc(32em + 40px);margin-inline:auto;padding:calc(28px + 1.36em) 20px 28px}
+h1{position:absolute;top:28px;left:max(20px,2.4vw)}
 .text{display:grid;gap:1.3em;max-width:32em;margin-top:clamp(56px,13vh,120px)}
 .clock{font-variant-numeric:tabular-nums}
 p,h1{margin:0;font-size:1em;font-weight:400;text-wrap:pretty}
@@ -60,6 +61,7 @@ a:hover{text-decoration-color:currentColor}
 <p>I also write code that makes images: maps, clouds and gradients, different every time.</p>
 <video id="reel" width="960" height="540" poster="video/work.jpg" src="video/work.mp4" muted loop playsinline preload="metadata" tabindex="0" title="Press to pause or play" aria-label="Short silent clips in turn: Astral Odyssey, the virtual reality escape room, the shooter, and maps and gradients made with code"></video>
 <p><a class="go" href="#home">← Back</a></p>
+<p class="contact"><a href="mailto:giuliomoschini5@gmail.com">giuliomoschini5@gmail.com</a></p>
 </div>
 <div class="gap"></div>
 <a class="diem" href="https://diem.team" title="Diem"><svg viewBox="0 0 100 100" role="img" aria-label="Diem, my iOS app"><path fill-rule="evenodd" d="M50 0a50 50 0 1 1 0 100a50 50 0 1 1 0-100zM51.5 25v50a25 25 0 0 0 0-50z"/></svg></a>
