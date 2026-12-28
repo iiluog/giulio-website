@@ -29,7 +29,8 @@ h1{position:absolute;top:28px;left:max(20px,2.4vw)}
 .clock{font-variant-numeric:tabular-nums}
 p,h1{margin:0;font-size:1em;font-weight:400;text-wrap:pretty}
 h1,.contact,.go{font-family:"WebCM Sans","Latin Modern Sans","CMU Sans Serif",system-ui,sans-serif}
-.contact{margin-top:clamp(40px,7vh,64px)}
+.contact,.ask{margin-top:clamp(40px,7vh,64px)}
+.ask+.contact{margin-top:0}
 a{color:inherit;text-decoration:underline 1px var(--rule);text-underline-offset:.2em}
 h1 a,.go{text-decoration-color:transparent}
 video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:4px;cursor:pointer}
@@ -49,8 +50,8 @@ a:hover{text-decoration-color:currentColor}
 <p>I’m a developer with experience building apps, AI systems and integrations. I studied physics for a year in Rome, then took a Master in Coding at BigRock (part of H-FARM).</p>
 <p>I’m based in Bassano del Grappa, Italy, where it’s currently <time id="clock" class="clock">--:--:--</time>.</p>
 <p>I have much to learn, try, and build.</p>
-<p>I’m looking for a team to join, in Italy or remotely.</p>
 <p><a class="go" href="#work">See my work →</a></p>
+<p class="ask">I’m looking for a team to join, in Italy or remotely.</p>
 <p class="contact"><a href="mailto:giuliomoschini5@gmail.com">giuliomoschini5@gmail.com</a><br><a href="https://github.com/iiluog">github.com/iiluog</a></p>
 </div>
 <div class="text" id="view-work" hidden>
