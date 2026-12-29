@@ -5,7 +5,10 @@
 <title>Giulio Moschini</title>
 <meta name="description" content="Giulio Moschini is a developer building apps, AI systems and integrations.">
 <link rel="canonical" href="https://giulio.diem.team/">
+<link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://giulio.diem.team/">
 <meta property="og:title" content="Giulio Moschini">
@@ -21,9 +24,9 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:clamp(19px,1.9vw,23px)/1.36 WebCM,"Latin Modern Roman","CMU Serif",Georgia,serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:clamp(18px,1.4vw,20px)/1.4 WebCM,"Latin Modern Roman","CMU Serif",Georgia,serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
 .ready body{transition:background-color 1.2s,color 1.2s}
-main{min-height:100%;display:flex;flex-direction:column;max-width:calc(32em + 40px);margin-inline:auto;padding:calc(28px + 1.36em) 20px 28px}
+main{min-height:100%;display:flex;flex-direction:column;max-width:calc(32em + 40px);margin-inline:auto;padding:calc(28px + 1.4em) 20px 28px}
 h1{position:absolute;top:28px;left:max(20px,2.4vw)}
 .text{display:grid;gap:1.3em;max-width:32em;margin-top:clamp(56px,13vh,120px)}
 .clock{font-variant-numeric:tabular-nums}
@@ -37,9 +40,6 @@ video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:4px;c
 [hidden]{display:none!important}
 a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:2px solid;outline-offset:4px}
-.diem{display:block;margin:auto auto 0;width:48px;height:48px;flex:none;border-radius:50%}
-.diem svg{display:block;width:100%;height:100%;fill:#ff2d55}
-.gap{height:64px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -64,27 +64,22 @@ a:hover{text-decoration-color:currentColor}
 <p><a class="go" href="#home">← Back</a></p>
 <p class="contact"><a href="mailto:giuliomoschini5@gmail.com">giuliomoschini5@gmail.com</a></p>
 </div>
-<div class="gap"></div>
-<a class="diem" href="https://diem.team" title="Diem"><svg viewBox="0 0 100 100" role="img" aria-label="Diem, my iOS app"><path fill-rule="evenodd" d="M50 0a50 50 0 1 1 0 100a50 50 0 1 1 0-100zM51.5 25v50a25 25 0 0 0 0-50z"/></svg></a>
 </main>
 <script>
 {
 const $=i=>document.getElementById(i),root=document.documentElement;
-// Is the sun up in Bassano del Grappa? Solar altitude, good to a few minutes.
+// Is the sun up in Bassano del Grappa? Good to a few minutes
+const rad=Math.PI/180,sin=x=>Math.sin(x*rad),cos=x=>Math.cos(x*rad);
 const sunUp=now=>{
-  const rad=Math.PI/180,lat=45.767*rad,lon=11.734,d=now/864e5-10957.5;
-  const g=(357.529+.98560028*d)*rad,q=280.459+.98564736*d;
-  const L=(q+1.915*Math.sin(g)+.02*Math.sin(2*g))*rad,e=23.439*rad;
-  const dec=Math.asin(Math.sin(e)*Math.sin(L)),ra=Math.atan2(Math.cos(e)*Math.sin(L),Math.cos(L));
-  const ha=(280.46062+360.98564737*d+lon)*rad-ra;
-  return Math.sin(lat)*Math.sin(dec)+Math.cos(lat)*Math.cos(dec)*Math.cos(ha)>Math.sin(-.833*rad);
+  const d=now/864e5-10957.5,g=357.529+.98560028*d,lon=280.459+.98564736*d+1.915*sin(g)+.02*sin(2*g),tilt=23.439;
+  const dec=Math.asin(sin(tilt)*sin(lon)),ra=Math.atan2(cos(tilt)*sin(lon),cos(lon)),ha=(280.46062+360.98564737*d+11.734)*rad-ra;
+  return sin(45.767)*Math.sin(dec)+cos(45.767)*Math.cos(dec)*Math.cos(ha)>sin(-.833);
 };
-let sun=null;
 const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Rome',hour:'2-digit',minute:'2-digit',second:'2-digit'});
 const tick=()=>{
-  const n=Date.now(),up=sunUp(n);
+  const n=Date.now();
   $('clock').textContent=fmt.format(n);
-  if(up!==sun){sun=up;root.classList.toggle('day',up)}
+  root.classList.toggle('day',sunUp(n));
   setTimeout(tick,1000-n%1000);
 };
 tick();
